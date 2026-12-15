@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игры это не просто — Информационный игровой портал</title>
+    <style>
+        :root {
+            --bg-main: #12141D;
+            --bg-card: #1E2230;
+            --bg-card-hover: #252A3C;
+            --accent: #00D4FF;
+            --accent-hover: #00B8DE;
+            --text-main: #F0F4F8;
+            --text-muted: #94A3B8;
+            --border-color: #2E3448;
+            --badge-bg: rgba(0, 212, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Навигация */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(18, 20, 29, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .burger-btn {
+            display: none;
+            background: none;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 1.4rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        /* Главный экран (Hero) */
+        .hero {
+            padding: 80px 0 70px;
+            text-align: center;
+            background: radial-gradient(circle at top center, rgba(0, 212, 255, 0.1) 0%, transparent 65%);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: var(--badge-bg);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 30px;
+            color: var(--text-muted);
+            font-size: 1.08rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #0B0D14;
+            font-weight: 700;
+            padding: 13px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Общие стили секций */
+        section {
+            padding: 65px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            font-size: 0.98rem;
+        }
+
+        /* Панель поиска и фильтров */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            flex: 1 1 280px;
+            max-width: 400px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-main);
+            border-color: #475569;
+        }
+
+        .filter-btn.active {
+            background-color: var(--badge-bg);
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Сетка карточек игр */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .game-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+        }
+
+        .game-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            background-color: var(--bg-card-hover);
+        }
+
+        .card-banner {
+            height: 175px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            padding: 14px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-banner img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+            z-index: 1;
+        }
+
+        .game-card:hover .card-banner img {
+            transform: scale(1.05);
+        }
+
+        .card-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(18, 20, 29, 0.92) 0%, rgba(18, 20, 29, 0.15) 60%, transparent 100%);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .card-genre {
+            position: relative;
+            z-index: 3;
+            background-color: rgba(18, 20, 29, 0.88);
+            backdrop-filter: blur(4px);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 212, 255, 0.25);
+        }
+
+        .card-rating {
+            position: relative;
+            z-index: 3;
+            background-color: var(--accent);
+            color: #0B0D14;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+        }
+
+        .card-rating.expected {
+            background-color: #FF8C00;
+            color: #0B0D14;
+        }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .card-desc {
+            color: #CBD5E1;
+            font-size: 0.93rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .btn-card {
+            width: 100%;
+            padding: 10px;
+            background-color: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-card:hover {
+            background-color: var(--accent);
+            color: #0B0D14;
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px dashed var(--border-color);
+        }
+
+        /* Подборки и гайды */
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .guide-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .guide-box h3 {
+            font-size: 1.18rem;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .guide-box p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+            margin-bottom: 14px;
+        }
+
+        .guide-list {
+            list-style: none;
+            font-size: 0.92rem;
+        }
+
+        .guide-list li {
+            padding: 6px 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        /* О проекте */
+        .about-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .about-card p {
+            color: #CBD5E1;
+            margin-bottom: 12px;
+            font-size: 0.96rem;
+        }
+
+        .about-meta {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        .about-meta div {
+            margin-bottom: 10px;
+        }
+
+        .about-meta span {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.8rem;
+        }
+
+        /* Подвал */
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: rgba(8, 10, 16, 0.82);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--accent);
+            border-radius: 14px;
+            max-width: 680px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            position: relative;
+        }
+
+        .modal-banner {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 18px;
+            background: rgba(18, 20, 29, 0.85);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            color: var(--text-main);
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+        }
+
+        .modal-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+
+        .modal-review {
+            color: #E2E8F0;
+            margin-bottom: 22px;
+            font-size: 0.96rem;
+        }
+
+        .req-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .req-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .req-table th,
+        .req-table td {
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            text-align: left;
+        }
+
+        .req-table th {
+            background-color: var(--bg-main);
+            color: var(--accent);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--bg-card);
+                padding: 20px;
+                border-bottom: 1px solid var(--border-color);
+                gap: 14px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .burger-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 1.95rem;
+            }
+
+            .about-card {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-bar">
+            <a href="#home" class="logo">Игры <span>это не просто</span></a>
+            <button class="burger-btn" id="burgerBtn" aria-label="Меню">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#catalog">Каталог и обзоры</a></li>
+                <li><a href="#guides">Подборки и гайды</a></li>
+                <li><a href="#about">О проекте</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главная -->
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero-tag">Информационный игровой портал без лишнего шума</div>
+                <h1>Игры — <span>это не просто</span> развлечение</h1>
+                <p>Честные обзоры, структурированные подборки, системные требования и понятные руководства для тех, кто ценит качественные видеоигры, глубокий сюжет и честную соревновательную механику.</p>
+                <a href="#catalog" class="btn-primary">Перейти в каталог игр</a>
+            </div>
+        </section>
+
+        <!-- Каталог и обзоры -->
+        <section id="catalog">
+            <div class="container">
+                <h2 class="section-title">Каталог и обзоры игр</h2>
+                <p class="section-subtitle">Используйте поиск или выберите жанр, чтобы быстро найти игру и посмотреть системные требования.</p>
+
+                <div class="controls">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Поиск игры по названию...">
+                    <div class="filter-buttons" id="filterButtons">
+                        <button class="filter-btn active" data-genre="all">Все жанры</button>
+                        <button class="filter-btn" data-genre="moba">MOBA / Стратегия</button>
+                        <button class="filter-btn" data-genre="rpg">RPG / Приключения</button>
+                        <button class="filter-btn" data-genre="shooter">Шутеры</button>
+                        <button class="filter-btn" data-genre="indie">Инди</button>
+                    </div>
+                </div>
+
+                <div class="games-grid" id="gamesGrid"></div>
+            </div>
+        </section>
+
+        <!-- Подборки и гайды -->
+        <section id="guides">
+            <div class="container">
+                <h2 class="section-title">Подборки и гайды</h2>
+                <p class="section-subtitle">Тематические списки игр под разные задачи и возможности компьютера.</p>
+
+                <div class="guides-grid">
+                    <div class="guide-box">
+                        <h3>Киберспорт и тактика</h3>
+                        <p>Игры с высоким порогом вхождения, где решают командная координация и понимание механик.</p>
+                        <ul class="guide-list">
+                            <li>• Dota 2 — глубокая стратегия и макроконтроль</li>
+                            <li>• Counter-Strike 2 — тактический командный шутер</li>
+                            <li>• StarCraft II — классика стратегий в реальном времени</li>
+                        </ul>
+                    </div>
+
+                    <div class="guide-box">
+                        <h3>Игры с глубоким сюжетом</h3>
+                        <p>Проекты, которые ощущаются как интерактивные книги и кинематографические вселенные.</p>
+                        <ul class="guide-list">
+                            <li>• Half-Life 3 (HLX) — самое ожидаемое продолжение в истории игр</li>
+                            <li>• The Witcher 3: Wild Hunt — нелинейное темное фэнтези</li>
+                            <li>• Red Dead Redemption 2 — драма на закате эпохи Дикого Запада</li>
+                        </ul>
+                    </div>
+
+                    <div class="guide-box">
+                        <h3>Для слабых ПК и ноутбуков</h3>
+                        <p>Отлично оптимизированные игры, которые плавно работают даже на встроенной графике.</p>
+                        <ul class="guide-list">
+                            <li>• Hotline Miami — ураганный неоновый экшен с культовым саундтреком</li>
+                            <li>• Hollow Knight — атмосферная метроидвания с ручной рисовкой</li>
+                            <li>• Portal 2 — эталонная головоломка от первого лица</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- О проекте -->
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">О проекте</h2>
+                <p class="section-subtitle">Информация о создании веб-ресурса в рамках учебного проекта.</p>
+
+                <div class="about-card">
+                    <div>
+                        <p>Информационный веб-сайт <strong>«Игры это не просто»</strong> разработан как практический продукт учебного проекта по информатике. Главная цель ресурса — предоставить школьникам и любителям компьютерных игр удобный справочник без навязчивой рекламы, перегруженных баннеров и лишнего информационного шума.</p>
+                        <p>При разработке использована чистая семантическая верстка на <strong>HTML5</strong>, адаптивная сетка на <strong>CSS3</strong> (Grid и Flexbox) в темной цветовой палитре для защиты зрения, а также клиентский сценарий на <strong>JavaScript</strong> для живого поиска, фильтрации и динамического вывода системных требований.</p>
+                    </div>
+                    <div class="about-meta">
+                        <div><span>Автор проекта:</span><strong>Николаев Тимофей, 10М класс</strong></div>
+                        <div><span>Учебное заведение:</span><strong>МАОУ «Гимназия «Гармония»</strong></div>
+                        <div><span>Технологии:</span><strong>HTML5, CSS3, JavaScript (ES6)</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            © 2027 «Игры это не просто» — Информационный веб-сайт о компьютерных играх. Учебный проект.
+        </div>
+    </footer>
+
+    <!-- Модальное окно обзора и требований -->
+    <div class="modal-overlay" id="gameModal">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
+            <img class="modal-banner" id="modalImg" src="" alt="Обложка игры" onerror="this.style.display='none'">
+            <div class="hero-tag" id="modalGenre">Жанр</div>
+            <h2 class="modal-title" id="modalTitle">Название игры</h2>
+            <div class="modal-subtitle" id="modalMeta">Год • Платформы • Оценка</div>
+            <p class="modal-review" id="modalReview">Полный обзор игры...</p>
+            <div class="req-title">Системные требования (ПК)</div>
+            <table class="req-table">
+                <thead>
+                    <tr>
+                        <th>Компонент</th>
+                        <th>Минимальные</th>
+                        <th>Рекомендуемые</th>
+                    </tr>
+                </thead>
+                <tbody id="modalReqBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const gamesData = [
+            {
+                id: 1,
+                title: "Dota 2",
+                genre: "moba",
+                genreLabel: "MOBA / Стратегия",
+                year: "2013 г.",
+                platforms: "PC (Windows, Linux, macOS)",
+                rating: "★ 9.4 / 10",
+                isExpected: false,
+                imageUrl: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/570/header.jpg",
+                bannerGradient: "linear-gradient(135deg, #3B1219 0%, #1E2230 100%)",
+                shortDesc: "Культовая командная стратегия 5 на 5, где каждая партия уникальна благодаря более чем 120 героям и глубокой тактике.",
+                fullReview: "Dota 2 — одна из самых сложных и увлекательных соревновательных дисциплин в мире. В каждом матче две команды по пять игроков сражаются за разрушение вражеской крепости. Игра выделяется полным доступом ко всем героям с первой минуты, вариативностью сборок предметов и высоким значением командного взаимодействия.",
+                requirements: [
+                    ["ОС", "Windows 10 / 11 (64-bit)", "Windows 10 / 11 (64-bit)"],
+                    ["Процессор", "Двухъядерный Intel или AMD 2.8 ГГц", "Intel Core i5 / AMD Ryzen 5"],
+                    ["Оперативная память", "4 ГБ ОЗУ", "8 ГБ ОЗУ"],
+                    ["Видеокарта", "NVIDIA GeForce 8600 / AMD Radeon HD 2600", "NVIDIA GeForce GTX 1050 / RX 560"],
+                    ["Место на диске", "60 ГБ свободного места", "60 ГБ (желательно SSD)"]
+                ]
+            },
+            {
+                id: 2,
+                title: "Half-Life 3 (HLX)",
+                genre: "shooter",
+                genreLabel: "Сюжетный шутер / Sci-Fi",
+                year: "Статус: Ожидается",
+                platforms: "PC (Steam / Source 2)",
+                rating: "🔥 Самая ожидаемая",
+                isExpected: true,
+                imageUrl: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/220/header.jpg",
+                bannerGradient: "linear-gradient(135deg, #5A2E0C 0%, #1E2230 100%)",
+                shortDesc: "Легендарное продолжение истории Гордона Фримена от студии Valve, вокруг которого строится вся игровая культура.",
+                fullReview: "Half-Life 3 (известная в индустрии по кодовому названию HLX) — самый ожидаемый научно-фантастический шутер от первого лица от компании Valve. Серия Half-Life задала стандарты повествования без отрыва от геймплея и продвинутой физики окружения. По данным профильных источников о разработке на движке Source 2, проект развивает идеи интерактивной симуляции мира и завершает сюжетную арку противостояния Альянсу.",
+                requirements: [
+                    ["ОС", "Windows 10 / 11 (64-bit)", "Windows 11 (64-bit)"],
+                    ["Процессор", "Intel Core i5-8400 / AMD Ryzen 5 2600", "Intel Core i7-12700 / AMD Ryzen 7 5800X"],
+                    ["Оперативная память", "12 ГБ ОЗУ", "16 ГБ ОЗУ"],
+                    ["Видеокарта", "NVIDIA GeForce GTX 1060 / RX 580 (6 ГБ)", "NVIDIA GeForce RTX 3070 / RX 6800"],
+                    ["Место на диске", "70 ГБ (требуется SSD)", "70 ГБ (NVMe SSD)"]
+                ]
+            },
+            {
+                id: 3,
+                title: "Hotline Miami",
+                genre: "indie",
+                genreLabel: "Инди / Top-down экшен",
+                year: "2012 г.",
+                platforms: "PC, PlayStation, Xbox, Switch",
+                rating: "★ 9.3 / 10",
+                isExpected: false,
+                imageUrl: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/219150/header.jpg",
+                bannerGradient: "linear-gradient(135deg, #5A1247 0%, #1E2230 100%)",
+                shortDesc: "Ультрадинамичный неоновый экшен с видом сверху в атмосфере Майами 1989 года и культовым синтвейв-саундтреком.",
+                fullReview: "Hotline Miami — знаковая инди-игра от Dennaton Games, превращающая каждый уровень в скоростную тактическую головоломку. Здесь любой удар или выстрел смертелен как для врагов, так и для главного героя, а мгновенный перезапуск уровня, выбор масок со способностями и гипнотический электронный саундтрек создают невероятный драйв и задают нетривиальный психологический сюжет.",
+                requirements: [
+                    ["ОС", "Windows XP / Vista / 7", "Windows 10 / 11"],
+                    ["Процессор", "Процессор 1.2 ГГц", "Процессор 2.0 ГГц или выше"],
+                    ["Оперативная память", "512 МБ ОЗУ", "2 ГБ ОЗУ"],
+                    ["Видеокарта", "Видеокарта с 32 МБ памяти (DirectX 8)", "Любая современная видеокарта"],
+                    ["Место на диске", "250 МБ свободного места", "250 МБ свободного места"]
+                ]
+            },
+            {
+                id: 4,
+                title: "The Witcher 3: Wild Hunt",
+                genre: "rpg",
+                genreLabel: "RPG / Приключения",
+                year: "2015 г.",
+                platforms: "PC, PlayStation, Xbox, Switch",
+                rating: "★ 9.7 / 10",
+                isExpected: false,
+                imageUrl: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg",
+                bannerGradient: "linear-gradient(135deg, #1A2E44 0%, #1E2230 100%)",
+                shortDesc: "Масштабная ролевая игра в открытом мире о ведьмаке Геральте из Ривии, где каждое решение влияет на судьбы героев.",
+                fullReview: "«Ведьмак 3: Дикая Охота» задала новый стандарт качества для сюжетных ролевых игр. Игрока ждет огромный проработанный мир славянского фэнтези, нелинейные задания без деления на строгое «добро» и «зло», а также два масштабных сюжетных дополнения, сравнимых по глубине с полноценными отдельными играми.",
+                requirements: [
+                    ["ОС", "Windows 7 / 8 / 10 (64-bit)", "Windows 10 / 11 (64-bit)"],
+                    ["Процессор", "Intel Core i5-2500K / AMD Phenom II X4 940", "Intel Core i7-3770 / AMD FX-8350"],
+                    ["Оперативная память", "6 ГБ ОЗУ", "8 ГБ ОЗУ"],
+                    ["Видеокарта", "NVIDIA GeForce GTX 660 / AMD Radeon HD 7870", "NVIDIA GeForce GTX 1070 / RX 5700"],
+                    ["Место на диске", "50 ГБ свободного места", "50 ГБ (SSD)"]
+                ]
+            },
+            {
+                id: 5,
+                title: "Counter-Strike 2",
+                genre: "shooter",
+                genreLabel: "Шутеры / Киберспорт",
+                year: "2023 г.",
+                platforms: "PC (Windows, Linux)",
+                rating: "★ 8.9 / 10",
+                isExpected: false,
+                imageUrl: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+                bannerGradient: "linear-gradient(135deg, #432C14 0%, #1E2230 100%)",
+                shortDesc: "Новое поколение легендарного тактического шутера на движке Source 2 с обновленной физикой дыма и графикой.",
+                fullReview: "Counter-Strike 2 перенесла классическую формулу противостояния спецназа и террористов на современный движок Source 2. Главными нововведениями стали объемные дымовые гранаты, реагирующие на выстрелы и взрывы, обновленные карты и улучшенная система регистрации попаданий.",
+                requirements: [
+                    ["ОС", "Windows 10 (64-bit)", "Windows 10 / 11 (64-bit)"],
+                    ["Процессор", "4-поточный процессор Intel Core i5 750+", "Intel Core i5-9600K / AMD Ryzen 5 3600"],
+                    ["Оперативная память", "8 ГБ ОЗУ", "16 ГБ ОЗУ"],
+                    ["Видеокарта", "Видеокарта с 1 ГБ памяти и Shader Model 5.0", "NVIDIA GeForce GTX 1660 / RX 5600 XT"],
+                    ["Место на диске", "85 ГБ свободного места", "85 ГБ (SSD)"]
+                ]
+            },
+            {
+                id: 6,
+                title: "Hollow Knight",
+                genre: "indie",
+                genreLabel: "Инди / Метроидвания",
+                year: "2017 г.",
+                platforms: "PC, PlayStation, Xbox, Switch",
+                rating: "★ 9.5 / 10",
+                isExpected: false,
+                imageUrl: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg",
+                bannerGradient: "linear-gradient(135deg, #1B273A 0%, #1E2230 100%)",
+                shortDesc: "Атмосферное приключение в разрушенном подземном королевстве жуков Халлоунест с филигранной боевой системой.",
+                fullReview: "Hollow Knight доказывает, что небольшая независимая студия способна создать шедевр мирового уровня. Нарисованный вручную мир, запоминающийся оркестровый саундтрек, десятки уникальных боссов и свобода исследования делают игру эталоном жанра метроидвания.",
+                requirements: [
+                    ["ОС", "Windows 7 (64-bit)", "Windows 10 (64-bit)"],
+                    ["Процессор", "Intel Core 2 Duo E5200", "Intel Core i5"],
+                    ["Оперативная память", "4 ГБ ОЗУ", "8 ГБ ОЗУ"],
+                    ["Видеокарта", "GeForce 9800GTX+ (1 ГБ)", "GeForce GTX 560"],
+                    ["Место на диске", "9 ГБ свободного места", "9 ГБ свободного места"]
+                ]
+            },
+            {
+                id: 7,
+                title: "Cyberpunk 2077",
+                genre: "rpg",
+                genreLabel: "RPG / Экшен",
+                year: "2020 г.",
+                platforms: "PC, PlayStation 5, Xbox Series X/S",
+                rating: "★ 9.1 / 10",
+                isExpected: false,
+                imageUrl: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
+                bannerGradient: "linear-gradient(135deg, #4A4112 0%, #1E2230 100%)",
+                shortDesc: "Приключенческая ролевая игра в мегаполисе будущего Найт-Сити, где власть, роскошь и модификации тела ценятся выше всего.",
+                fullReview: "После крупных обновлений и выхода дополнения «Призрачная свобода» Cyberpunk 2077 раскрыла весь свой потенциал. Игра предлагает глубокую прокачку персонажа, зрелищные перестрелки, кинематографичную постановку сцен и сильную историю о цене человеческой личности в мире корпораций.",
+                requirements: [
+                    ["ОС", "Windows 10 (64-bit)", "Windows 10 / 11 (64-bit)"],
+                    ["Процессор", "Intel Core i7-6700 / AMD Ryzen 5 1600", "Intel Core i7-12700 / AMD Ryzen 7 7800X3D"],
+                    ["Оперативная память", "12 ГБ ОЗУ", "16 ГБ ОЗУ"],
+                    ["Видеокарта", "GeForce GTX 1060 6 ГБ / Radeon RX 580", "GeForce RTX 2060 SUPER / Radeon RX 5700 XT"],
+                    ["Место на диске", "70 ГБ (требуется SSD)", "70 ГБ (NVMe SSD)"]
+                ]
+            },
+            {
+                id: 8,
+                title: "Portal 2",
+                genre: "indie",
+                genreLabel: "Головоломка / Sci-Fi",
+                year: "2011 г.",
+                platforms: "PC, PlayStation, Xbox, Switch",
+                rating: "★ 9.6 / 10",
+                isExpected: false,
+                imageUrl: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620/header.jpg",
+                bannerGradient: "linear-gradient(135deg, #103847 0%, #1E2230 100%)",
+                shortDesc: "Эталонная научная головоломка с переносной пушкой для создания порталов, тонким юмором и отдельным кооперативным режимом.",
+                fullReview: "Portal 2 — редкий пример игры, где безупречный геймдизайн сочетается с блестящим сценарием и запоминающимися персонажами. Прохождение испытательных камер научного комплекса Aperture Science развивает пространственное мышление и подает каждую новую механику без единой скучной инструкции.",
+                requirements: [
+                    ["ОС", "Windows 7 / 8 / 10", "Windows 10 / 11"],
+                    ["Процессор", "Двухъядерный 2.0 ГГц (Intel Core 2 Duo / AMD)", "Intel Core i3 / AMD Ryzen 3"],
+                    ["Оперативная память", "2 ГБ ОЗУ", "4 ГБ ОЗУ"],
+                    ["Видеокарта", "ATI Radeon X800 / NVIDIA GeForce 7600", "Любая современная видеокарта с 1 ГБ памяти"],
+                    ["Место на диске", "8 ГБ свободного места", "8 ГБ свободного места"]
+                ]
+            }
+        ];
+
+        const gamesGrid = document.getElementById("gamesGrid");
+        const searchInput = document.getElementById("searchInput");
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        let currentGenre = "all";
+
+        function renderGames() {
+            const query = searchInput.value.trim().toLowerCase();
+            gamesGrid.innerHTML = "";
+
+            const filtered = gamesData.filter(game => {
+                const matchesGenre = currentGenre === "all" || game.genre === currentGenre;
+                const matchesSearch = game.title.toLowerCase().includes(query) || game.shortDesc.toLowerCase().includes(query);
+                return matchesGenre && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                gamesGrid.innerHTML = '<div class="no-results">По вашему запросу игр не найдено. Попробуйте изменить название или выбрать другой жанр.</div>';
+                return;
+            }
+
+            filtered.forEach(game => {
+                const ratingClass = game.isExpected ? "card-rating expected" : "card-rating";
+                const card = document.createElement("article");
+                card.className = "game-card";
+                card.innerHTML = `
+                    <div class="card-banner" style="background: ${game.bannerGradient};">
+                        <img src="${game.imageUrl}" alt="Обложка ${game.title}" loading="lazy" onerror="this.style.display='none'">
+                        <span class="card-genre">${game.genreLabel}</span>
+                        <span class="${ratingClass}">${game.rating}</span>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="card-title">${game.title}</h3>
+                        <div class="card-meta">${game.year} • ${game.platforms}</div>
+                        <p class="card-desc">${game.shortDesc}</p>
+                        <button class="btn-card" onclick="openModal(${game.id})">Подробнее и требования</button>
+                    </div>
+                `;
+                gamesGrid.appendChild(card);
+            });
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterButtons.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentGenre = btn.dataset.genre;
+                renderGames();
+            });
+        });
+
+        searchInput.addEventListener("input", renderGames);
+
+        const gameModal = document.getElementById("gameModal");
+        const modalClose = document.getElementById("modalClose");
+
+        function openModal(id) {
+            const game = gamesData.find(g => g.id === id);
+            if (!game) return;
+
+            const modalImg = document.getElementById("modalImg");
+            modalImg.style.display = "block";
+            modalImg.src = game.imageUrl;
+
+            document.getElementById("modalGenre").textContent = game.genreLabel;
+            document.getElementById("modalTitle").textContent = game.title;
+            document.getElementById("modalMeta").textContent = `${game.year} • Платформы: ${game.platforms} • Оценка: ${game.rating}`;
+            document.getElementById("modalReview").textContent = game.fullReview;
+
+            const reqBody = document.getElementById("modalReqBody");
+            reqBody.innerHTML = "";
+            game.requirements.forEach(row => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td><strong>${row[0]}</strong></td><td>${row[1]}</td><td>${row[2]}</td>`;
+                reqBody.appendChild(tr);
+            });
+
+            gameModal.classList.add("open");
+        }
+
+        modalClose.addEventListener("click", () => gameModal.classList.remove("open"));
+        gameModal.addEventListener("click", (e) => {
+            if (e.target === gameModal) gameModal.classList.remove("open");
+        });
+
+        const burgerBtn = document.getElementById("burgerBtn");
+        const navLinks = document.getElementById("navLinks");
+        burgerBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("show");
+        });
+
+        renderGames();
+    </script>
+</body>
+</html>
