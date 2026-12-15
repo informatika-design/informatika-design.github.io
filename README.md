@@ -1,1 +1,0 @@
-# informatika-design.github.io
